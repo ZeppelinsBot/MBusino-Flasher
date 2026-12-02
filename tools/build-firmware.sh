@@ -76,4 +76,5 @@ else
   gh release edit "$RELEASE_TAG" -R "$FLASHER_REPO" --draft=false
 fi
 
-echo "Done. Release $RELEASE_TAG published; the Pages workflow will deploy it."
+echo "Done. Release $RELEASE_TAG published; deploying the site."
+gh workflow run deploy.yml -R "$FLASHER_REPO" --ref main

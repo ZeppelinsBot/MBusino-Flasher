@@ -42,8 +42,8 @@ tools/build-firmware.sh <path-to-MBusino-repo> <tag> <version>
 
 The script builds all four variants from the given MBusino tag, verifies the partition table,
 creates a draft release, uploads 16 assets (`<variant>-app.bin`, `-bootloader.bin`,
-`-partitions.bin`, `-boot_app0.bin`) and publishes it. The release event triggers the
-Pages workflow, which rebuilds `versions.json` and the firmware directories.
+`-partitions.bin`, `-boot_app0.bin`) and publishes it, then triggers the Pages workflow,
+which rebuilds `versions.json` and the firmware directories.
 
 ## Partition table
 

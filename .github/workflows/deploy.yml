@@ -3,8 +3,6 @@ name: Deploy flasher
 on:
   push:
     branches: [main]
-  release:
-    types: [published, edited]
   workflow_dispatch:
 
 permissions:
