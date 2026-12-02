@@ -19,7 +19,7 @@
           <p class="sub">M-Bus → MQTT gateway · flash directly from your browser over USB</p>
         </div>
       </div>
-      <p class="version">Firmware <strong>1.3.4</strong> · partition table <strong>min_spiffs</strong> (1.9 MB app, OTA ready)</p>
+      <p class="version">Firmware <strong>1.3.4</strong></p>
     </div>
   </header>
 
@@ -96,6 +96,7 @@
       <h2>How it works</h2>
       <ol>
         <li><strong>Connect</strong> the board to your computer with a USB <em>data</em> cable (some cables only charge).</li>
+        <li><strong>Put the board in boot mode:</strong> press and hold <strong>BOOT</strong>, press <strong>RESET</strong> once, then release <strong>BOOT</strong>.</li>
         <li><strong>Pick your variant.</strong> Not sure? The Nano has the ESP32-C3 SuperMini, the MBusino the ESP32-S2 mini.</li>
         <li><strong>Install</strong> → select the serial port → wait for the progress dialog to finish.</li>
         <li>After flashing, the board reboots and opens the <strong>MBusino Setup Portal</strong> (Wi-Fi <code>MBusino Setup Portal</code>, <code>192.168.4.1</code>).</li>
@@ -105,9 +106,9 @@
     <section class="notes">
       <h2>Good to know</h2>
       <ul>
-        <li><strong>This is a full USB flash.</strong> Wi-Fi, MQTT and M-Bus settings stored on the device (NVS) are erased. Back up or re-enter them afterwards.</li>
-        <li>The page installs the <strong>min_spiffs</strong> partition table — 1.9 MB app space with OTA, enough for the upcoming 2.0 firmware. No SPIFFS data is used by MBusino.</li>
-        <li>No port in the list? Install the USB-serial driver (CH340 or CP210x, depending on the board) and try again. On some boards, hold <strong>BOOT</strong> while plugging in.</li>
+        <li><strong>Flashing erases the stored settings</strong> (Wi-Fi, MQTT, M-Bus). Re-enter them in the setup portal afterwards.</li>
+        <li><strong>No port in the list?</strong> Install the USB-serial driver for your board (CH340 or CP210x) and try the boot-mode step again.</li>
+        <li><strong>Which board do I have?</strong> The Nano variants use the ESP32-C3 SuperMini, the MBusino variants the ESP32-S2 mini board.</li>
         <li>ESP8266 (D1 mini) boards are not supported by this page — use the Arduino IDE for those.</li>
       </ul>
     </section>
@@ -120,7 +121,7 @@
         <a href="https://github.com/Zeppelin500/MBusinoLib">MBusinoLib</a> ·
         <a href="https://github.com/Zeppelin500/MBusCom">MBusCom</a>
       </p>
-      <p class="small">Flashing powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>. Firmware 1.3.4, built for ESP32 Arduino Core 3.3.7.</p>
+      <p class="small">Flashing powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>. Firmware 1.3.4.</p>
     </div>
   </footer>
 </body>

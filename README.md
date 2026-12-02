@@ -18,6 +18,25 @@ No Arduino IDE, no toolchain: connect the board over USB, open the page in Chrom
 ESP8266 (D1 mini) boards are **not** covered by this page; they stay on the Arduino IDE path.
 The upcoming 2.0 firmware drops ESP8266 support.
 
+## Flashing
+
+1. Connect the board with a USB **data** cable.
+2. Put it in boot mode: hold **BOOT**, press **RESET** once, release **BOOT**.
+3. Open the page in Chrome or Edge, pick the variant and press **Install**.
+4. Select the serial port and wait for the progress dialog to finish.
+
+If the port does not show up, install the USB-serial driver (CH340 or CP210x) and repeat the boot-mode step.
+The full flash erases NVS, so Wi-Fi/MQTT/M-Bus settings have to be re-entered afterwards.
+
+## Binaries
+
+The flash images live in `firmware/<variant>/`:
+
+- `app.bin` — the firmware
+- `bootloader.bin` — second-stage bootloader (C3 offset `0x0`, S2 offset `0x1000`)
+- `partitions.bin` — partition table (offset `0x8000`)
+- `boot_app0.bin` — OTA boot selector (offset `0xe000`)
+
 ## Partition table
 
 All images ship with the **min_spiffs** partition table:
