@@ -58,7 +58,8 @@ async function init() {
     for (const version of data.versions) {
       const option = document.createElement('option');
       option.value = version.tag;
-      option.textContent = version.name + (version.tag === data.latest ? ' (latest)' : '');
+      option.textContent = version.name;
+      option.dataset.latest = version.tag === data.latest ? 'true' : 'false';
       select.append(option);
     }
     select.dataset.latest = data.latest || data.versions[0].tag;
